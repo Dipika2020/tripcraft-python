@@ -1,7 +1,5 @@
 # TripCraft – Travel Itinerary Planner
 
-\<p align="center">   \<a href="[https://tripcraft-planner.streamlit.app/](https://tripcraft-planner.streamlit.app/)">     \<img src="[https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?logo=streamlit\&logoColor=white)" alt="Live Demo">   \</a>   \<img src="[https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.x-3776AB?logo=python\&logoColor=white)" alt="Python">   \<img src="[https://img.shields.io/badge/Framework-Streamlit-FF4B4B?logo=streamlit&logoColor=white](https://img.shields.io/badge/Framework-Streamlit-FF4B4B?logo=streamlit\&logoColor=white)" alt="Streamlit">   \<img src="[https://img.shields.io/badge/API-REST%20%7C%20HTTP-blue](https://img.shields.io/badge/API-REST%20%7C%20HTTP-blue)" alt="API Integration"> \</p>
-
 **TripCraft** is a Python-based travel itinerary planner that helps users create personalized multi-day travel plans based on their destination, trip duration, budget, and interests.
 
 The application integrates external APIs to retrieve destination coordinates, weather forecasts, and nearby attractions. It combines this information with itinerary selection and budget estimation to provide a convenient travel-planning experience.
