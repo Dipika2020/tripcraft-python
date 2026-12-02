@@ -58,7 +58,7 @@ Shows the weather forecast and estimated expenses to help users plan their trip.
 
 <p align="center">
   <img src="screenshots/weather.png" alt="Weather Forecast and Budget" width="700"/>
-  <img src="screenshots/nearby-loc.png" alt="Generated Travel Itinerary" width="700"/>
+  <img src="screenshots/nearby-locations.png" alt="Generated Travel Itinerary" width="700"/>
 
 </p>
 
