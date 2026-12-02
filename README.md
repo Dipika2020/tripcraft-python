@@ -1,303 +1,376 @@
-# ✈️ TripCraft
+# TripCraft – Travel Itinerary Planner
 
-### A Python-based travel itinerary planner that creates budget-friendly trip plans based on destination, duration, budget, and interests.
+\<p align="center">   \<a href="[https://tripcraft-planner.streamlit.app/](https://tripcraft-planner.streamlit.app/)">     \<img src="[https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?logo=streamlit\&logoColor=white)" alt="Live Demo">   \</a>   \<img src="[https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.x-3776AB?logo=python\&logoColor=white)" alt="Python">   \<img src="[https://img.shields.io/badge/Framework-Streamlit-FF4B4B?logo=streamlit&logoColor=white](https://img.shields.io/badge/Framework-Streamlit-FF4B4B?logo=streamlit\&logoColor=white)" alt="Streamlit">   \<img src="[https://img.shields.io/badge/API-REST%20%7C%20HTTP-blue](https://img.shields.io/badge/API-REST%20%7C%20HTTP-blue)" alt="API Integration"> \</p>
 
-TripCraft is a travel itinerary planning application that generates personalized multi-day trip plans based on user preferences. It includes a terminal-based Python application and a Streamlit web interface with live weather information.
+**TripCraft** is a Python-based travel itinerary planner that helps users create personalized multi-day travel plans based on their destination, trip duration, budget, and interests.
 
----
+The application integrates external APIs to retrieve destination coordinates, weather forecasts, and nearby attractions. It combines this information with itinerary selection and budget estimation to provide a convenient travel-planning experience.
 
-## 🌍 Project Overview
-
-Planning a trip can be time-consuming, especially when balancing activities, personal interests, and expenses.
-
-TripCraft simplifies the initial planning process by allowing users to enter:
-
-- Destination
-- Number of travel days
-- Total budget in CAD
-- Personal interests
-
-The application generates a day-by-day itinerary, estimates activity, food, and transportation costs, and displays the remaining budget.
-
-The Streamlit interface also retrieves live weather forecasts for the selected destination.
+**Live application:** [https://tripcraft-planner.streamlit.app/](https://tripcraft-planner.streamlit.app/)
 
 ---
 
-## ✨ Features
+## Table of Contents
 
-### Core Itinerary Planning
+- [Project Overview](#project-overview)
+- [Key Features](#key-features)
+- [Technology Stack](#technology-stack)
+- [API Integrations](#api-integrations)
+- [Application Workflow](#application-workflow)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Running the Application](#running-the-application)
+- [Deployment](#deployment)
+- [Limitations](#limitations)
+- [Data Sources and Attribution](#data-sources-and-attribution)
+- [License](#license)
+- [Author](#author)
 
-- 🗺️ Enter a travel destination
-- 📅 Generate a multi-day itinerary
-- 💰 Estimate activity, food, and transportation expenses
-- 🎯 Customize activities based on interests
-- 📊 Calculate the estimated trip cost
-- 💵 Display remaining budget or amount over budget
-- ⚠️ Show a warning when the estimated cost exceeds the budget
-- 📄 Save the itinerary as a text file
-- ✅ Validate user inputs
+## Project Overview
 
-### Streamlit Web Interface
+Planning a trip involves considering available attractions, weather conditions, travel interests, and expenses. TripCraft brings these elements together in a single application.
 
-- 🌐 Interactive web interface built with Streamlit
-- 🎨 Colorful and user-friendly layout
-- 🌦️ Live weather forecast using Open-Meteo APIs
-- 🌡️ Display daily minimum and maximum temperatures
-- ☔ Display precipitation probability
-- 💡 Provide weather-based travel suggestions
-- 📥 Download the generated itinerary
-- 📱 Responsive layout with sidebar trip inputs
+Users can provide:
 
----
+- **Destination:** The city or location they plan to visit.
+- **Duration:** Number of travel days.
+- **Budget:** Estimated trip budget in Canadian dollars (CAD).
+- **Interests:** Categories such as history, food, nature, shopping, and culture.
 
-## 🛠️ Technologies Used
+The application retrieves relevant destination and weather information, discovers nearby attractions, and generates a day-by-day itinerary with estimated expenses.
 
-- Python 3
-- Streamlit
-- Requests
-- Open-Meteo Geocoding API
-- Open-Meteo Weather API
-- Lists and dictionaries
-- Functions
-- Loops
-- Conditional statements
-- Exception handling
-- String formatting
-- File handling
-- Git and GitHub
+The repository contains two application entry points:
 
----
+- `app.py` – Interactive web application built with Streamlit.
+- `tripcraft.py` – Command-line version of the itinerary planner.
 
-## 📂 Project Structure
+## 📸 Application Screenshots
+
+### 1. Home Page & Trip Preferences
+
+The home page lets users select a destination, trip duration, budget, and travel interests.
+
+<p align="center">
+  <img src="screenshots/dashboard.png" alt="TripCraft Home Page" width="700"/>
+</p>
+
+### 2. Weather Forecast & Budget Overview
+
+Shows the weather forecast and estimated expenses to help users plan their trip.
+
+<p align="center">
+  <img src="screenshots/weather.png" alt="Weather Forecast and Budget" width="700"/>
+  <img src="screenshots/nearby loc.png" alt="Generated Travel Itinerary" width="700"/>
+
+</p>
+
+### 3. Personalized Travel Itinerary & OpenStreetmap
+
+Displays a day-by-day itinerary with nearby attractions tailored to the user's interests.
+
+<p align="center">
+  <img src="screenshots/streamlit.png" alt="Streamlit app & OpenStreetMap" width="700"/>
+  <img src="screenshots/itinerary.png" alt="Generated Travel Itinerary" width="700"/>
+
+</p>
+
+## Key Features
+
+### Personalized Itinerary Generation
+
+- Generate multi-day travel itineraries based on user inputs.
+- Select activities according to travel interests.
+- Incorporate nearby attractions into the itinerary.
+- Rank attraction recommendations using interest relevance and geographic distance.
+
+### Destination and Weather Information
+
+- Resolve destination names into geographic coordinates.
+- Retrieve daily weather forecasts.
+- Display minimum and maximum temperatures and precipitation probability.
+- Provide basic weather-aware travel suggestions.
+
+### Nearby Attraction Discovery
+
+- Retrieve nearby places and attractions using OpenStreetMap data.
+- Categorize attractions using available map tags.
+- Calculate geographic distance using the Haversine formula.
+- Display available admission-price information.
+
+### Budget Estimation
+
+- Estimate activity, food, and transportation expenses.
+- Display estimated total costs and remaining budget.
+- Identify attractions for which admission pricing is unavailable.
+- Download the generated itinerary as a text file.
+
+### Error Handling
+
+- Validate user inputs.
+- Handle HTTP request failures and unavailable external services.
+- Use an alternative Overpass service when the primary service is unavailable.
+
+## Technology Stack
+
+| Technology                 | Purpose                                                   |
+| -------------------------- | --------------------------------------------------------- |
+| Python                     | Core application logic, calculations, and data processing |
+| Streamlit                  | Interactive web interface                                 |
+| Requests                   | HTTP communication with external APIs                     |
+| Open-Meteo                 | Destination geocoding and weather forecasts               |
+| OpenStreetMap Overpass API | Nearby attraction discovery                               |
+| JSON                       | API response data format                                  |
+| Git and GitHub             | Version control and source code hosting                   |
+| Streamlit Community Cloud  | Application deployment                                    |
+
+## API Integrations
+
+TripCraft integrates external HTTP APIs to retrieve information dynamically.
+
+### 1. Open-Meteo Geocoding API
+
+**Purpose:** Converts a destination name into geographic coordinates.
+
+**Endpoint:**
+`https://geocoding-api.open-meteo.com/v1/search`
+
+**HTTP method:** GET
+
+The application uses the returned location information, including latitude and longitude, to support subsequent weather and attraction queries.
+
+### 2. Open-Meteo Weather Forecast API
+
+**Purpose:** Retrieves weather forecast information for the selected destination.
+
+**Endpoint:**
+`https://api.open-meteo.com/v1/forecast`
+
+**HTTP method:** GET
+
+Weather information includes:
+
+- Daily minimum temperature
+- Daily maximum temperature
+- Maximum precipitation probability
+- Weather condition codes
+
+### 3. OpenStreetMap Overpass API
+
+**Purpose:** Retrieves nearby attractions and points of interest around the selected destination.
+
+**Endpoint:** Overpass API interpreter service.
+
+**HTTP method:** POST
+
+The application submits an Overpass QL query to discover mapped places such as museums, historic locations, tourist attractions, parks, gardens, and viewpoints.
+
+The returned JSON data is processed to categorize, rank, and display relevant attractions.
+
+### API Communication and Data Processing
+
+- Python's `requests` library is used to send HTTP GET and POST requests.
+- Query parameters are passed to the geocoding and weather endpoints.
+- Overpass QL queries are submitted through HTTP POST.
+- JSON responses are parsed and processed by the application.
+- Request exceptions and HTTP errors are handled to improve application reliability.
+
+The current integrations do not require API keys for the requests used by this project.
+
+## Application Workflow
+
+The main Streamlit application follows this workflow:
+
+```text
+             User Input
+                  |
+                  v
+       Validate Trip Details
+                  |
+                  v
+       Destination Geocoding
+          (Open-Meteo API)
+                  |
+          +-------+-------+
+          |               |
+          v               v
+     Weather API     Nearby Places API
+     (GET Request)   (POST Request)
+          |               |
+          v               v
+    Process Weather   Process Attraction
+       Response          JSON Data
+          |               |
+          |               v
+          |         Rank Attractions
+          |         by Interest and
+          |            Distance
+          |               |
+          +-------+-------+
+                  |
+                  v
+        Generate Itinerary
+                  |
+                  v
+        Estimate Trip Costs
+                  |
+                  v
+        Display in Streamlit
+                  |
+                  v
+        Download Itinerary
+```
+
+## Project Structure
 
 ```text
 tripcraft-python/
 │
-├── tripcraft.py
-├── app.py
-├── trip_itinerary.txt
-├── README.md
-├── .gitignore
-└── LICENSE
+├── app.py                 # Streamlit web application
+├── tripcraft.py           # Command-line application
+├── requirements.txt       # Python package dependencies
+├── trip_itinerary.txt     # Generated itinerary text file
+│
+├── screenshots/           # Application screenshots
+│
+├── README.md              # Project documentation
+├── LICENSE                # Project license
+└── .gitignore             # Git ignore configuration
 ```
 
-| File | Description |
-|------|-------------|
-| `tripcraft.py` | Terminal-based Python itinerary planner |
-| `app.py` | Streamlit web application |
-| `trip_itinerary.txt` | Sample generated itinerary |
-| `README.md` | Project documentation |
-| `.gitignore` | Files ignored by Git |
-| `LICENSE` | MIT License |
+## Getting Started
 
----
+Follow these steps to run TripCraft locally.
 
-## 🚀 Getting Started
+### Prerequisites
 
-### 1. Clone the Repository
+- Python 3.x
+- Git
+- pip (Python package installer)
+
+### 1. Clone the repository
+
+The latest web application is maintained on the `feature/dynamic-itinerary` branch.
 
 ```bash
-git clone https://github.com/Dipika2020/tripcraft-python.git
+git clone --branch feature/dynamic-itinerary --single-branch https://github.com/Dipika2020/tripcraft-python.git
 ```
 
-### 2. Open the Project Folder
+Navigate to the project directory:
 
 ```bash
 cd tripcraft-python
 ```
 
-### 3. Run the Terminal Application
+### 2. Create a virtual environment
+
+**Windows:**
+
+```bash
+py -m venv .venv
+```
+
+Activate it using Command Prompt:
+
+```cmd
+.venv\Scripts\activate.bat
+```
+
+Or PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**macOS/Linux:**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+The application dependencies are maintained in `requirements.txt`.
+
+### 4. Run the Streamlit application
+
+```bash
+python -m streamlit run app.py
+```
+
+Open the local URL displayed in the terminal, usually:
+
+`http://localhost:8501`
+
+## Running the Command-Line Application
+
+The repository also includes a terminal-based version of TripCraft.
+
+Run:
 
 ```bash
 python tripcraft.py
 ```
 
-If your system uses `python3`, run:
+Follow the prompts in the terminal to generate an itinerary.
 
-```bash
-python3 tripcraft.py
-```
+## Deployment
 
-### 4. Install Web Application Dependencies
+The Streamlit web application is hosted on **Streamlit Community Cloud**.
 
-```bash
-pip install streamlit requests
-```
+| Deployment Detail     | Configuration                                                                 |
+| --------------------- | ----------------------------------------------------------------------------- |
+| Live application      | [tripcraft-planner.streamlit.app](https://tripcraft-planner.streamlit.app/)   |
+| GitHub repository     | [Dipika2020/tripcraft-python](https://github.com/Dipika2020/tripcraft-python) |
+| Deployment branch     | `feature/dynamic-itinerary`                                                   |
+| Main application file | `app.py`                                                                      |
+| Dependency file       | `requirements.txt`                                                            |
+| Hosting platform      | Streamlit Community Cloud                                                     |
 
-If your system uses `pip3`, run:
+The deployment uses the dependencies specified in `requirements.txt`. Updates pushed to the configured deployment branch can trigger a redeployment.
 
-```bash
-pip3 install streamlit requests
-```
+## Limitations
 
-### 5. Run the Streamlit Web Application
+- **Estimated expenses:** Budget calculations are estimates and should not be treated as confirmed travel prices.
+- **Admission pricing:** Admission prices are not consistently available in OpenStreetMap. Unknown admission fees are excluded from the estimate, so actual expenses may be higher.
+- **Food and transportation:** These costs use predefined daily estimates rather than live restaurant or transportation prices.
+- **Attraction coverage:** Results depend on the information available in OpenStreetMap and the availability of Overpass API services.
+- **Weather forecast:** The application requests up to 16 forecast days from Open-Meteo, even though the trip-duration input supports longer trips.
+- **Bookings:** The application does not make reservations or bookings.
+- **Data persistence:** The application does not provide user accounts or persistent trip storage.
+- **Command-line version:** The terminal application is a simpler implementation and does not include all the live API integrations available in the Streamlit application.
+- **AI integration:** Itinerary selection is based on application logic and predefined activity data; it does not use a generative AI model.
 
-```bash
-streamlit run app.py
-```
+## Data Sources and Attribution
 
-The Streamlit application will open in your browser.
+### OpenStreetMap
 
----
+Nearby attraction data is retrieved from OpenStreetMap contributors through the Overpass API.
 
-## 🧪 Example Usage
+OpenStreetMap data is available under the Open Database License (ODbL).
 
-### User Input
+[OpenStreetMap Copyright and License](https://www.openstreetmap.org/copyright)
 
-```text
-Destination: Toronto
-Duration: 2 days
-Budget: $250 CAD
-Interests: history, food
-```
+### Open-Meteo
 
-### Example Terminal Result
+Geocoding and weather forecast information are provided by Open-Meteo.
 
-```text
-=============================================
-                  TRIPCRAFT
-=============================================
-Destination: Toronto
-Duration: 2 days
-Budget: $250.00
+[Open-Meteo](https://open-meteo.com/) | [API Documentation](https://open-meteo.com/en/docs)
 
-DAY 1
----------------------------------------------
-- Visit a historical landmark - $25.00
-- Explore a museum - $20.00
-- Food estimate - $30.00
-- Transport estimate - $10.00
+## License
 
-DAY 2
----------------------------------------------
-- Visit an old town or heritage area - $15.00
-- Try a traditional local meal - $30.00
-- Food estimate - $30.00
-- Transport estimate - $10.00
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
-=============================================
-Estimated total: $170.00
-Remaining budget: $80.00
-Status: Within budget
-=============================================
-```
-
-The Streamlit interface displays the itinerary in a web page along with:
-
-- Estimated trip cost
-- Remaining budget
-- Daily itinerary cards
-- Live weather forecast
-- Weather-based travel advice
-- Downloadable itinerary
-
----
-
-## 🎯 Supported Interests
-
-TripCraft currently supports:
-
-- `history`
-- `food`
-- `nature`
-- `shopping`
-- `culture`
-
-Example:
-
-```text
-history, food, nature
-```
-
----
-
-## 💡 How It Works
-
-```text
-User Input
-    ↓
-Validate Trip Details
-    ↓
-Match Activities to Interests
-    ↓
-Generate Daily Itinerary
-    ↓
-Calculate Estimated Costs
-    ↓
-Compare Cost with Budget
-    ↓
-Retrieve Destination Weather
-    ↓
-Display Itinerary and Weather Summary
-    ↓
-Download or Save Itinerary
-```
-
----
-
-## 🌦️ Live Weather Integration
-
-The Streamlit application uses the Open-Meteo APIs to retrieve weather information.
-
-### API Services Used
-
-#### Open-Meteo Geocoding API
-
-Converts the destination name into latitude and longitude coordinates.
-
-#### Open-Meteo Forecast API
-
-Retrieves the weather forecast for the selected travel duration.
-
-The application displays:
-
-- Daily maximum temperature
-- Daily minimum temperature
-- Precipitation probability
-- Weather condition
-- Basic weather-based travel advice
-
-No API key is required for the current Open-Meteo integration.
-
----
-
-## 📌 Current Limitations
-
-- Activities are based on predefined sample data.
-- Budget calculations use estimated costs.
-- Prices are not live market prices.
-- Flights and hotel prices are not included.
-- The application does not currently retrieve live attractions or restaurant information.
-- Weather data depends on the availability of the Open-Meteo APIs.
-- The itinerary does not yet use advanced AI-based recommendations.
-- The application is currently run locally.
-
----
-
-## 🔮 Future Improvements
-
-- 🤖 Add AI-powered itinerary recommendations
-- 🌍 Integrate live attractions, restaurants, and destination APIs
-- 🏨 Add hotel and flight cost estimates
-- 🗺️ Add map integration
-- 📈 Add visual budget charts
-- 💱 Add live currency conversion
-- 📤 Export itineraries as PDF files
-- ⭐ Add user ratings and saved trips
-- ☁️ Deploy the application online
-- 🔐 Add user accounts and saved travel preferences
-
----
-
-## 👩‍💻 Author
+## Author
 
 **Deepika Venkatesan**
 
-Master's in Computer Science  
-Cloud and DevOps Engineer | Python Developer
+Master of Applied Computing (AI Specialization)
 
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
+- GitHub: [Dipika2020](https://github.com/Dipika2020)
+- LinkedIn: [Deepika Venkatesan](https://www.linkedin.com/in/deepika-venkatesan21/)
